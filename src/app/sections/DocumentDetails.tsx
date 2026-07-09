@@ -11,12 +11,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 interface DocumentDetailsProps {
   formData: {
     photoLink: string;
-    admitCardLink: string;
-    ipuFormLink: string;
+    // admitCardLink: string;
+    // ipuFormLink: string;
     candidateSignatureLink: string;
     parentSignatureLink: string;
-    gapCertificateLink: string;
-    aadharCardLink: string;
+    // gapCertificateLink: string;
+    // aadharCardLink: string;
   };
   handleFormDataChange: (field: string, value: any) => void;
   nextTab: () => void;
@@ -74,7 +74,7 @@ const DocumentDetails: React.FC<DocumentDetailsProps> = ({
               />
             </div>
 
-            <div className="space-y-2">
+            {/* <div className="space-y-2">
               <Label htmlFor="ipu-form-link">Duly submitted filled up online registration  form of GGSIPU  in the portal for relevant programme</Label>
               <Input
                 id="ipu-form-link"
@@ -96,9 +96,9 @@ const DocumentDetails: React.FC<DocumentDetailsProps> = ({
                 onChange={(e) => handleFormDataChange("admitCardLink", e.target.value)}
                 required
               />
-            </div>
+            </div> */}
 
-            <div className="space-y-2">
+            {/* <div className="space-y-2">
               <Label htmlFor="gap-certificate-link">Gap Certificate (if applicable)</Label>
               <Input
                 id="gap-certificate-link"
@@ -119,7 +119,7 @@ const DocumentDetails: React.FC<DocumentDetailsProps> = ({
                 onChange={(e) => handleFormDataChange("aadharCardLink", e.target.value)}
                 required
               />
-            </div>
+            </div> */}
           </div>
 
           <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">

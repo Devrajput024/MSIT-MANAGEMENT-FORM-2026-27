@@ -18,6 +18,7 @@ import ApplicantDetails from "./sections/ApplicantDetails"
 import ReviewAndSubmit from "./sections/ReviewAndSubmit"
 import FinalSubmission from "./sections/FinalSubmission"
 import Loader from "@/app/loader"
+import DocumentDetails from "./sections/DocumentDetails"
 
 // import sample from "@/../sample.json"
 
@@ -126,15 +127,15 @@ export default function AdmissionForm() {
     },
 
     // Document Details
-    // documents: {
-    //   photoLink: "",
-    //   admitCardLink: "",
-    //   ipuFormLink: "",
-    //   candidateSignatureLink: "",
-    //   parentSignatureLink: "",
-    //   gapCertificateLink: "",
-    //   aadharCardLink: "",
-    // },
+    documents: {
+      photoLink: "",
+      // admitCardLink: "",
+      // ipuFormLink: "",
+      candidateSignatureLink: "",
+      parentSignatureLink: "",
+      // gapCertificateLink: "",
+      // aadharCardLink: "",
+    },
 
     // payment: {
     //   paymentProofLink: "",
@@ -174,6 +175,7 @@ export default function AdmissionForm() {
       tenth: "education",
       twelfth: "education",
       diploma: "education",
+      documents: "documents",
       payment: "payment"
     };
 
@@ -219,6 +221,11 @@ export default function AdmissionForm() {
         { field: 'totalMarksObtained', label: '12th Total Marks Obtained' },
         { field: 'maximumMarks', label: '12th Maximum Marks' },
         { field: 'percentage', label: '12th Percentage' },
+      ],
+      documents: [
+        { field: 'photoLink', label: 'Photograph Link' },
+        { field: 'candidateSignatureLink', label: 'Candidate Signature Link' },
+        { field: 'parentSignatureLink', label: 'Parent Singnature Link' },
       ],
     };
 
@@ -530,11 +537,11 @@ export default function AdmissionForm() {
         // =============================
         // DOCUMENTS
         // =============================
-        // params.append('entry.360810194', formData.documents.photoLink);
+        params.append('entry.360810194', formData.documents.photoLink);
         // params.append('entry.1340368622', formData.documents.admitCardLink);
         // params.append('entry.872240053', formData.documents.ipuFormLink);
-        // params.append('entry.1365305965', formData.documents.candidateSignatureLink);
-        // params.append('entry.1105852746', formData.documents.parentSignatureLink);
+        params.append('entry.1365305965', formData.documents.candidateSignatureLink);
+        params.append('entry.1105852746', formData.documents.parentSignatureLink);
         // params.append('entry.225100023', formData.documents.gapCertificateLink);
         // params.append('entry.1440484553', formData.documents.aadharCardLink);
 
@@ -605,7 +612,7 @@ export default function AdmissionForm() {
   };
 
   const nextTab = () => {
-    const tabs = ["program", "personal", "education", "payment", "review", "submission"]
+    const tabs = ["program", "personal", "education", "documents", "payment", "review", "submission"]
     const currentIndex = tabs.indexOf(activeTab)
     if (currentIndex < tabs.length - 1) {
       setActiveTab(tabs[currentIndex + 1])
@@ -613,7 +620,7 @@ export default function AdmissionForm() {
   }
 
   const prevTab = () => {
-    const tabs = ["program", "personal", "education", "payment", "review", "submission"]
+    const tabs = ["program", "personal", "education", "documents", "payment", "review", "submission"]
     const currentIndex = tabs.indexOf(activeTab)
     if (currentIndex > 0) {
       setActiveTab(tabs[currentIndex - 1])
@@ -699,7 +706,7 @@ export default function AdmissionForm() {
 
           <form id="myForm" onSubmit={handleSubmit}>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid grid-cols-6 mb-8 mx-6">
+              <TabsList className="grid grid-cols-7 mb-8 mx-6">
                 <TabsTrigger value="program" className="flex items-center gap-2 cursor-pointer">
                   <School className="h-4 w-4" />
                   <span className="hidden sm:inline">Program</span>
@@ -712,10 +719,10 @@ export default function AdmissionForm() {
                   <BookOpen className="h-4 w-4" />
                   <span className="hidden sm:inline">Education</span>
                 </TabsTrigger>
-                {/* <TabsTrigger value="documents" className="flex items-center gap-2 cursor-pointer">
+                <TabsTrigger value="documents" className="flex items-center gap-2 cursor-pointer">
                   <FileText className="h-4 w-4" />
                   <span className="hidden sm:inline">Documents</span>
-                </TabsTrigger> */}
+                </TabsTrigger>
                 <TabsTrigger value="payment" className="flex items-center gap-2 cursor-pointer">
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden sm:inline">Payment</span>
@@ -755,12 +762,12 @@ export default function AdmissionForm() {
               />
 
               {/* Documents Tab */}
-              {/* <DocumentDetails
+              <DocumentDetails
                 formData={formData.documents}
                 handleFormDataChange={(field, value) => handleFormDataChange('documents', field, value)}
                 nextTab={nextTab}
                 prevTab={prevTab}
-              /> */}
+              />
 
               {/* Payment Tab */}
               <PaymentDetails

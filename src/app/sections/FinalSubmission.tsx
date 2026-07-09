@@ -40,9 +40,6 @@ const FinalSubmission: React.FC<FinalSubmissionProps> = ({
             <ol className="list-decimal text-amber-700 text-sm font-medium pl-5 space-y-1">
               <li>Filled MQ Form</li>
               <li>Duly Submitted Filled Up Online Registration Form of GGSIPU in the portal for relevant programme.</li>
-              <li>Photo</li>
-              <li>Signature</li>
-              <li>Parent&apos;s Sign</li>
               <li>Admit Card and Rank Proof.</li>
               <li>10th Marksheet and Passing Certificate.</li>
               <li>12th Marksheet and Passing Certificate.</li>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* @custom-variant dark (&:is(.dark *)); */
 
 @layer base {
   :root {
@@ -36,7 +36,7 @@
     --radius: 0.5rem;
   }
 
-  .dark {
+  /* .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
 
@@ -64,7 +64,7 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
-  }
+  } */
 }
 
 @layer base {
@@ -181,71 +181,6 @@
   /* Light Gray */
   --sidebar-ring: #1d4ed8;
   /* Blue */
-}
-
-.dark {
-  --background: #252525;
-  /* Dark Gray */
-  --foreground: #ffffff;
-  /* White */
-  --card: #1e293b;
-  /* Dark Blue Gray */
-  --card-foreground: #ffffff;
-  /* White */
-  --popover: #1e293b;
-  /* Dark Blue Gray */
-  --popover-foreground: #ffffff;
-  /* White */
-  --primary: #60a5fa;
-  /* Light Blue */
-  --primary-foreground: #1e293b;
-  /* Dark Blue Gray */
-  --secondary: #374151;
-  /* Dark Gray */
-  --secondary-foreground: #ffffff;
-  /* White */
-  --muted: #374151;
-  /* Dark Gray */
-  --muted-foreground: #9ca3af;
-  /* Gray */
-  --accent: #374151;
-  /* Dark Gray */
-  --accent-foreground: #ffffff;
-  /* White */
-  --destructive: #b91c1c;
-  /* Dark Red */
-  --border: rgba(255, 255, 255, 0.1);
-  /* Transparent White */
-  --input: rgba(255, 255, 255, 0.15);
-  /* Transparent White */
-  --ring: #6b7280;
-  /* Gray */
-  --chart-1: #7c3aed;
-  /* Purple */
-  --chart-2: #10b981;
-  /* Green */
-  --chart-3: #f59e0b;
-  /* Yellow */
-  --chart-4: #3b82f6;
-  /* Blue */
-  --chart-5: #ef4444;
-  /* Red */
-  --sidebar: #1e293b;
-  /* Dark Blue Gray */
-  --sidebar-foreground: #ffffff;
-  /* White */
-  --sidebar-primary: #7c3aed;
-  /* Purple */
-  --sidebar-primary-foreground: #ffffff;
-  /* White */
-  --sidebar-accent: #374151;
-  /* Dark Gray */
-  --sidebar-accent-foreground: #ffffff;
-  /* White */
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  /* Transparent White */
-  --sidebar-ring: #6b7280;
-  /* Gray */
 }
 
 @layer base {

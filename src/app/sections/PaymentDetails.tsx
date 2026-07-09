@@ -33,8 +33,8 @@ const PaymentDetails: React.FC<PaymentDetailsProps> = ({
               <p>Account Name: Maharaja Surajmal Institute of Technology</p>
               <p>Account Number: 175901000001658</p>
               <p>IFSC Code: IOBA0001759</p>
-              <p>Payment Link: <a href="#">Payment Link</a></p>
               <p>Bank & Branch: Indian Overseas Bank , C-4, Janakpuri, New Delhi-110058</p>
+              <p>Payment Link: <a href="#">Payment Link</a></p>
             </div>
 
             {/* <p className="mt-4 text-blue-900">
