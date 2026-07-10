@@ -34,7 +34,12 @@ const PaymentDetails: React.FC<PaymentDetailsProps> = ({
               <p>Account Number: 175901000001658</p>
               <p>IFSC Code: IOBA0001759</p>
               <p>Bank & Branch: Indian Overseas Bank , C-4, Janakpuri, New Delhi-110058</p>
-              <p>Payment Link: <a href="#">Payment Link</a></p>
+              <p>Payment Link: 
+                <a 
+                  target="blank"
+                  className="underline text-white rounded-lg mx-2 px-3 py-1 bg-blue-800"
+                  href="https://www.octopod.co.in/payment/collection/81a9421f2cfc48f2e5f5278efa47382b/430ba2e5bed974bb581c16c51152b647">Pay here</a>
+              </p>
             </div>
 
             {/* <p className="mt-4 text-blue-900">

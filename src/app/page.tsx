@@ -54,7 +54,7 @@ export default function AdmissionForm() {
       contact: "",
       email: "",
       category: "", // SC, ST, Defence, PWD, General
-      categoryCertificate: "", // Drive link for certificate
+      // categoryCertificate: "", // Drive link for certificate
       region: "", // Delhi Region or Outside Delhi
     },
 
@@ -442,7 +442,7 @@ export default function AdmissionForm() {
         params.append('entry.989733864', formData.applicant.contact);         // ✅ was entry.2084908874
         params.append('entry.1148572364', formData.applicant.email);          // ✅ was entry.784906392
         params.append('entry.2084908874', formData.applicant.category);       // ✅ was entry.1481835549
-        params.append('entry.784906392', formData.applicant.categoryCertificate); // ✅ was entry.1593674183
+        // params.append('entry.784906392', formData.applicant.categoryCertificate); // ✅ was entry.1593674183
         params.append('entry.1481835549', formData.applicant.region);         // ✅ was entry.334708619
 
         // =============================

@@ -22,7 +22,6 @@ interface ApplicantDetailsProps {
     contact: string;
     email: string;
     category: string;
-    categoryCertificate: string;
     region: string;
   };
   handleFormDataChange: (field: string, value: any) => void;
@@ -157,7 +156,7 @@ const ApplicantDetails: React.FC<ApplicantDetailsProps> = ({
                 </SelectContent>
               </Select>
             </div>
-
+{/* 
             <div className="space-y-2">
               <Label htmlFor="category-certificate">Category Certificate Link (if applicable)</Label>
               <Input
@@ -167,7 +166,7 @@ const ApplicantDetails: React.FC<ApplicantDetailsProps> = ({
                 value={formData.categoryCertificate}
                 onChange={(e) => handleFormDataChange("categoryCertificate", e.target.value)}
               />
-            </div>
+            </div> */}
           </div>
 
           <div className="space-y-2">

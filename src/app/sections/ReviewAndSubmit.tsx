@@ -3,8 +3,7 @@ import { TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ChevronLeft, ChevronRight, ExternalLink, FileText } from "lucide-react";
-import Image from "next/image";
+import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
 
 interface ReviewAndSubmitProps {
   formData: {
@@ -28,7 +27,7 @@ interface ReviewAndSubmitProps {
       contact: string;
       email: string;
       category: string;
-      categoryCertificate: string;
+      // categoryCertificate: string;
       region: string;
     };
     tenth: {
@@ -137,100 +136,100 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
     return programsString.split(',').join(', ');
   };
 
-  const extractDriveId = (driveUrl: string): string => {
-    if (!driveUrl) return "";
+  // const extractDriveId = (driveUrl: string): string => {
+  //   if (!driveUrl) return "";
 
-    let id = "";
-    if (driveUrl.includes("/file/d/")) {
-      const match = driveUrl.match(/\/file\/d\/([^\/]+)/);
-      if (match && match[1]) id = match[1];
-    } else if (driveUrl.includes("id=")) {
-      const match = driveUrl.match(/id=([^&]+)/);
-      if (match && match[1]) id = match[1];
-    }
+  //   let id = "";
+  //   if (driveUrl.includes("/file/d/")) {
+  //     const match = driveUrl.match(/\/file\/d\/([^\/]+)/);
+  //     if (match && match[1]) id = match[1];
+  //   } else if (driveUrl.includes("id=")) {
+  //     const match = driveUrl.match(/id=([^&]+)/);
+  //     if (match && match[1]) id = match[1];
+  //   }
 
-    return id;
-  };
+  //   return id;
+  // };
 
-  const getDriveImageUrl = (driveUrl: string): string => {
-    const id = extractDriveId(driveUrl);
-    if (!id) return "";
+  // const getDriveImageUrl = (driveUrl: string): string => {
+  //   const id = extractDriveId(driveUrl);
+  //   if (!id) return "";
 
-    return `https://drive.google.com/thumbnail?id=${id}&sz=w200-h200`;
-  };
+  //   return `https://drive.google.com/thumbnail?id=${id}&sz=w200-h200`;
+  // };
 
-  const renderDocument = (link: string, title: string, asImage: boolean = false) => {
-    if (link.trim().length == 0 || !link.includes("drive.google.com")) {
-      return <div className="document-preview">
-        <p className="mb-1 font-medium">{title}:</p>
-        <p>Not uploaded</p>
-      </div>
-    }
-    if (asImage) {
-      const imageUrl = getDriveImageUrl(link);
+  // const renderDocument = (link: string, title: string, asImage: boolean = false) => {
+  //   if (link.trim().length == 0 || !link.includes("drive.google.com")) {
+  //     return <div className="document-preview">
+  //       <p className="mb-1 font-medium">{title}:</p>
+  //       <p>Not uploaded</p>
+  //     </div>
+  //   }
+  //   if (asImage) {
+  //     const imageUrl = getDriveImageUrl(link);
 
-      return (
-        <div className="document-preview">
-          <p className="mb-1 font-medium">{title}:</p>
-          <div className="relative border rounded-md overflow-hidden w-[200] h-fit">
-            <Image
-              src={imageUrl}
-              alt={title}
-              width={200}
-              height={200}
-              className="w-full max-w-[200px] h-auto object-contain"
-              onError={(e) => {
-                // If image fails to load, show fallback content
-                const target = e.target as HTMLImageElement;
-                target.style.display = 'none';
-                const parent = target.parentElement;
-                if (parent) {
-                  const fallback = document.createElement('div');
-                  fallback.className = 'flex items-center justify-center bg-gray-100 w-full h-full p-4 text-center';
-                  fallback.style.minHeight = '120px';
-                  fallback.innerHTML = `
-                    <div>
-                      <p class="text-xs text-gray-500">Preview unavailable</p>
-                      <a 
-                        href="${link}" 
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-xs text-blue-600 hover:text-blue-800 underline flex items-center justify-center gap-1 mt-2"
-                      >
-                        Open in Drive
-                      </a>
-                    </div>
-                  `;
-                  parent.appendChild(fallback);
-                }
-              }}
-            />
-          </div>
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="view_original_document"
-            className="text-xs text-blue-600 hover:text-blue-800 underline flex items-center gap-1 mt-1"
-          >
-            View original <ExternalLink className="h-2 w-2" />
-          </a>
-        </div>
-      );
-    }
+  //     return (
+  //       <div className="document-preview">
+  //         <p className="mb-1 font-medium">{title}:</p>
+  //         <div className="relative border rounded-md overflow-hidden w-[200] h-fit">
+  //           <Image
+  //             src={imageUrl}
+  //             alt={title}
+  //             width={200}
+  //             height={200}
+  //             className="w-full max-w-[200px] h-auto object-contain"
+  //             onError={(e) => {
+  //               // If image fails to load, show fallback content
+  //               const target = e.target as HTMLImageElement;
+  //               target.style.display = 'none';
+  //               const parent = target.parentElement;
+  //               if (parent) {
+  //                 const fallback = document.createElement('div');
+  //                 fallback.className = 'flex items-center justify-center bg-gray-100 w-full h-full p-4 text-center';
+  //                 fallback.style.minHeight = '120px';
+  //                 fallback.innerHTML = `
+  //                   <div>
+  //                     <p class="text-xs text-gray-500">Preview unavailable</p>
+  //                     <a 
+  //                       href="${link}" 
+  //                       target="_blank"
+  //                       rel="noopener noreferrer"
+  //                       class="text-xs text-blue-600 hover:text-blue-800 underline flex items-center justify-center gap-1 mt-2"
+  //                     >
+  //                       Open in Drive
+  //                     </a>
+  //                   </div>
+  //                 `;
+  //                 parent.appendChild(fallback);
+  //               }
+  //             }}
+  //           />
+  //         </div>
+  //         <a
+  //           href={link}
+  //           target="_blank"
+  //           rel="noopener noreferrer"
+  //           id="view_original_document"
+  //           className="text-xs text-blue-600 hover:text-blue-800 underline flex items-center gap-1 mt-1"
+  //         >
+  //           View original <ExternalLink className="h-2 w-2" />
+  //         </a>
+  //       </div>
+  //     );
+  //   }
 
-    // Return link for documents that don't need image preview
-    return (
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-600 hover:text-blue-800 underline flex items-center gap-1"
-      >
-        View {title} <ExternalLink className="h-3 w-3" />
-      </a>
-    );
-  };
+  //   // Return link for documents that don't need image preview
+  //   return (
+  //     <a
+  //       href={link}
+  //       target="_blank"
+  //       rel="noopener noreferrer"
+  //       className="text-blue-600 hover:text-blue-800 underline flex items-center gap-1"
+  //     >
+  //       View {title} <ExternalLink className="h-3 w-3" />
+  //     </a>
+  //   );
+  // };
 
   return (
     <TabsContent value="review" className="px-6 pb-6">
@@ -273,7 +272,7 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
                       <p><strong>{`Mother's Name:`}</strong> {formData.applicant.motherName}</p>
                       <p><strong>Date of Birth:</strong> {formatDate(formData.applicant.dob)}</p>
                       <p><strong>Category:</strong> {formData.applicant.category}</p>
-                      <div className="py-2"> {renderDocument(formData.applicant.categoryCertificate, "Caste/Category Certificate, if belongs to reverse category/reserved seat", true)}</div>
+                      {/* <div className="py-2"> {renderDocument(formData.applicant.categoryCertificate, "Caste/Category Certificate, if belongs to reverse category/reserved seat", true)}</div> */}
                     </div>
                   </div>
                 </div>
