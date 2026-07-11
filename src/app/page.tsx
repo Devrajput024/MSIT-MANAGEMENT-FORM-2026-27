@@ -37,7 +37,6 @@ export default function AdmissionForm() {
       secondYearProgram: "", // For LE to B.Tech
       programmeName: "",
       programmeCode: "",
-      preferredShift: "",
       registrationNumber: "", // GGSIPU Online Application Form
       registrationDate: "",
       rollNumber: "", // NLT(JEE)/CET Roll No
@@ -190,7 +189,6 @@ export default function AdmissionForm() {
     const fieldsToValidate = {
       programSelection: [
         { field: 'programmeName', label: 'Programme Name' },
-        { field: 'preferredShift', label: 'Preferred Shift' },
         { field: 'programmeCode', label: 'Programme Code' },
         { field: 'registrationNumber', label: 'Registration Number' },
         { field: 'registrationDate', label: 'Registration Date' },
@@ -421,7 +419,6 @@ export default function AdmissionForm() {
         params.append('entry.433309496', formData.programSelection.firstYearProgram);
         params.append('entry.83785704', formData.programSelection.secondYearProgram);
         params.append('entry.1744013705', formData.programSelection.programmeName);
-        params.append('entry.1978168265', formData.programSelection.preferredShift);
         params.append('entry.569038236', formData.programSelection.programmeCode);
         params.append('entry.644314276', formData.programSelection.registrationNumber);
 

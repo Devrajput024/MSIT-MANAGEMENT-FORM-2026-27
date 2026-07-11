@@ -12,7 +12,6 @@ interface ReviewAndSubmitProps {
       secondYearProgram: string;
       programmeName: string;
       programmeCode: string;
-      preferredShift: string;
       registrationNumber: string;
       registrationDate: string;
       rollNumber: string;
@@ -248,7 +247,6 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
                   {formData.programSelection.secondYearProgram && <p><strong>Second Year Programs:</strong> {formatPrograms(formData.programSelection.secondYearProgram)}</p>}
                   <p><strong>Programme Name:</strong> {formData.programSelection.programmeName}</p>
                   <p><strong>Programme Code:</strong> {formData.programSelection.programmeCode}</p>
-                  <p><strong>Preferred Shift:</strong> {formData.programSelection.preferredShift}</p>
                   <p><strong>GGSIPU Online Application Form (Registration No.):</strong> {formData.programSelection.registrationNumber}</p>
                 </div>
                 <div>
@@ -414,7 +412,7 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
 
             <div className="bg-amber-50 p-4 rounded-lg border border-amber-200 mt-6">
               <p className="text-amber-700 text-sm font-medium text-justify">
-                Do generate PDF here, it will be required on next steps.
+                Do generate PDF here, it will be required on next steps. (Annexure-1)
               </p>
             </div>
           </div>

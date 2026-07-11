@@ -16,7 +16,6 @@ interface ProgramSelectionProps {
     secondYearProgram: string;
     programmeName: string;
     programmeCode: string;
-    preferredShift: string;
     registrationNumber: string;
     registrationDate: string;
     rollNumber: string;
@@ -147,17 +146,6 @@ const ProgramSelection: React.FC<ProgramSelectionProps> = ({
               </div>
             </div>
             <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="preferred-shift">Preferred Choice of Shift *</Label>
-                <Input
-                  id="preferred-shift"
-                  name="entry.1356345820"
-                  placeholder="Enter preferred shift"
-                  value={formData.preferredShift}
-                  onChange={(e) => handleFormDataChange("preferredShift", e.target.value)}
-                  required
-                />
-              </div>
               <div className="space-y-2">
                 <Label htmlFor="application-number">
                   GGSIPU Online Application Form (Registration No.) *
