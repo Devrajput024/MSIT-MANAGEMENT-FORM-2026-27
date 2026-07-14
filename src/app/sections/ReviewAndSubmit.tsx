@@ -1,4 +1,4 @@
-import React from "react"; // Add useState import
+import React, { useState } from "react"; // Add useState import
 import { TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -94,15 +94,11 @@ interface ReviewAndSubmitProps {
       };
       // marksheetLink: string;
     };
-    // documents: {
-    //   photoLink: string;
-    //   admitCardLink: string;
-    //   ipuFormLink: string;
-    //   candidateSignatureLink: string;
-    //   parentSignatureLink: string;
-    //   gapCertificateLink: string;
-    //   aadharCardLink: string;
-    // };
+    documents: {
+      photoLink: string;
+      candidateSignatureLink: string;
+      parentSignatureLink: string;
+    };
     // payment: {
     //   paymentProofLink: string;
     // };
@@ -118,6 +114,76 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
   nextTab,
   handleGeneratePdf
 }) => {
+
+  const extractDriveId = (driveUrl: string): string => {
+    if (!driveUrl) return "";
+
+    let id = "";
+    if (driveUrl.includes("/file/d/")) {
+      const match = driveUrl.match(/\/file\/d\/([^\/\?]+)/);
+      if (match && match[1]) id = match[1];
+    } else if (driveUrl.includes("id=")) {
+      const match = driveUrl.match(/id=([^&]+)/);
+      if (match && match[1]) id = match[1];
+    } else {
+      try {
+        const u = new URL(driveUrl);
+        const parts = u.pathname.split('/').filter(Boolean);
+        id = parts[parts.length - 1] || "";
+      } catch (e) {
+        id = "";
+      }
+    }
+
+    return id;
+  };
+
+  const getDriveImageUrl = (driveUrl: string): string => {
+    const id = extractDriveId(driveUrl || "");
+    if (!id) return driveUrl || "";
+    return `/api/image?id=${encodeURIComponent(id)}`;
+  };
+
+  const getDriveThumbnailUrl = (driveUrl: string) => {
+    const id = extractDriveId(driveUrl || "");
+    if (!id) return "";
+    return `/api/image?id=${encodeURIComponent(id)}`;
+  };
+
+  const ImageWithFallback: React.FC<{ driveLink: string; alt: string; style?: React.CSSProperties }> = ({ driveLink, alt, style }) => {
+    const [src, setSrc] = useState<string>(() => getDriveImageUrl(driveLink));
+    const [failed, setFailed] = useState(false);
+
+    if (!driveLink) return <p>Not uploaded</p>;
+
+    return (
+      <div>
+        {!failed ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt}
+            crossOrigin="anonymous"
+            style={style}
+            onError={() => {
+              // try thumbnail next
+              const thumb = getDriveThumbnailUrl(driveLink);
+              if (src !== thumb && thumb) {
+                setSrc(thumb);
+              } else {
+                setFailed(true);
+              }
+            }}
+          />
+        ) : (
+          <div className="flex flex-col">
+            <p className="text-xs text-gray-500">Preview unavailable</p>
+            <a href={driveLink} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-1">Open original</a>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const formatDate = (dateString: string) => {
     if (!dateString) return "";
@@ -388,18 +454,40 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
           <Separator />
 
           <div className="w-full" id="page3">
-            {/* <div >
+            <div>
               <h3 className="text-lg font-semibold mb-2">Document Uploads</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 text-sm">
-                <div>{renderDocument(formData.documents.photoLink, "Candidate Photo", true)}</div>
-                <div>{renderDocument(formData.documents.candidateSignatureLink, "Candidate Signature", true)}</div>
-                <div>{renderDocument(formData.documents.parentSignatureLink, "Parent Signature", true)}</div>
-                <div>{renderDocument(formData.documents.ipuFormLink, "Duly submitted filled up online registration  form of GGSIPU  in the portal for relevant programme", true)}</div>
-                <div>{renderDocument(formData.documents.admitCardLink, "Admit Card and Rank Proof", true)}</div>
-                <div>{renderDocument(formData.documents.gapCertificateLink, "Gap year certificate ( if any )", true)}</div>
-                <div>{renderDocument(formData.documents.aadharCardLink, "Copy of Adhaar Card", true)}</div>
+                {/* Candidate Photo (link only) */}
+                <div>
+                  <p className="mb-1 font-medium">Candidate Photo:</p>
+                  {formData.documents?.photoLink ? (
+                    <a href={formData.documents.photoLink} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">Open original</a>
+                  ) : (
+                    <p>Not uploaded</p>
+                  )}
+                </div>
+
+                {/* Candidate Signature (link only) */}
+                <div>
+                  <p className="mb-1 font-medium">Candidate Signature:</p>
+                  {formData.documents?.candidateSignatureLink ? (
+                    <a href={formData.documents.candidateSignatureLink} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">Open original</a>
+                  ) : (
+                    <p>Not uploaded</p>
+                  )}
+                </div>
+
+                {/* Parent Signature (link only) */}
+                <div>
+                  <p className="mb-1 font-medium">Parent Signature:</p>
+                  {formData.documents?.parentSignatureLink ? (
+                    <a href={formData.documents.parentSignatureLink} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">Open original</a>
+                  ) : (
+                    <p>Not uploaded</p>
+                  )}
+                </div>
               </div>
-            </div> */}
+            </div>
 
             <Separator className="my-5" />
 

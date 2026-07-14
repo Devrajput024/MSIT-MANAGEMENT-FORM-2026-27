@@ -325,12 +325,105 @@ export default function AdmissionForm() {
         document.getElementById("page3")
       ].filter(Boolean);
 
+      // Prepare page3 element reference (Document Uploads)
+      const page3Element = document.getElementById('page3');
+
       for (let i = 0; i < pageDivs.length; i++) {
         const pageDiv: any = pageDivs[i];
 
         if (i > 0) {
           pdf.addPage();
         }
+
+        // Ensure remote images (e.g., Google Drive) are proxied and converted to blob URLs
+        // Replace remote image src with our server-side proxy URL (same-origin)
+        const proxiedObjectUrls: string[] = [];
+        const proxyImage = async (img: HTMLImageElement) => {
+          try {
+            const src = img.src || img.getAttribute('data-src') || '';
+            if (!src) return;
+
+            if (src.startsWith('blob:') || src.startsWith('data:')) return;
+
+            const driveIdMatch = src.match(/\/file\/d\/([^\/\?]+)/) || src.match(/[?&]id=([^&]+)/);
+            if (driveIdMatch && driveIdMatch[1]) {
+              const proxy = `/api/image?id=${encodeURIComponent(driveIdMatch[1])}`;
+              img.src = proxy;
+            } else if (src.includes('drive.google.com')) {
+              // try to grab id from URL
+              const m = src.match(/id=([^&]+)/);
+              if (m && m[1]) {
+                img.src = `/api/image?id=${encodeURIComponent(m[1])}`;
+              }
+            }
+          } catch (err) {
+            console.warn('Image proxy assignment failed for', img.src, err);
+          }
+        };
+
+        // If this is the Document Uploads page, insert temporary images under each column heading
+        if (pageDiv.id === 'page3' && page3Element) {
+          // remove any previous temp images
+          page3Element.querySelectorAll('[data-pdf-temp]').forEach(el => el.remove());
+
+          const extractDriveIdLocal = (link: string) => {
+            if (!link) return '';
+            const m1 = link.match(/\/file\/d\/([^\/\?]+)/);
+            if (m1 && m1[1]) return m1[1];
+            const m2 = link.match(/[?&]id=([^&]+)/);
+            if (m2 && m2[1]) return m2[1];
+            return '';
+          };
+
+          const docLinks = [formData.documents.photoLink, formData.documents.candidateSignatureLink, formData.documents.parentSignatureLink];
+
+          // Find the first grid inside page3 which contains the three columns for uploads
+          const grids = Array.from(page3Element.querySelectorAll('div.grid'));
+          const targetGrid = grids.length ? grids[0] as HTMLElement : null;
+          if (targetGrid) {
+            const cols = Array.from(targetGrid.children) as HTMLElement[];
+            for (let idx = 0; idx < docLinks.length; idx++) {
+              const link = docLinks[idx];
+              if (!link) continue;
+              const col = cols[idx] || null;
+              if (!col) continue;
+
+              const img = document.createElement('img');
+              const id = extractDriveIdLocal(link);
+              img.src = id ? `/api/image?id=${encodeURIComponent(id)}` : link;
+              img.alt = `pdf-temp-${idx}`;
+              img.setAttribute('data-pdf-temp', '1');
+
+              // Use a fixed-size wrapper so images render at consistent sizes and stay aligned
+              const wrapper = document.createElement('div');
+              wrapper.setAttribute('data-pdf-temp', '1');
+              wrapper.style.display = 'flex';
+              wrapper.style.justifyContent = 'flex-start';
+              wrapper.style.alignItems = 'center';
+              wrapper.style.overflow = 'hidden';
+              wrapper.style.background = '#fff';
+              wrapper.style.borderRadius = '8px';
+              wrapper.style.margin = '12px 0 0 0';
+              wrapper.style.marginLeft = '0';
+
+
+              // Make all wrappers identical size so images align and appear uniform
+              wrapper.style.width = '220px';
+              wrapper.style.height = '220px';
+              img.style.width = '100%';
+              img.style.height = '100%';
+              img.style.objectFit = 'cover';
+              img.style.display = 'block';
+
+              // append wrapper (with image inside) to keep layout consistent across columns
+              wrapper.appendChild(img);
+              col.appendChild(wrapper);
+            }
+          }
+        }
+
+        const imgs = Array.from(pageDiv.querySelectorAll('img')) as HTMLImageElement[];
+        await Promise.all(imgs.map(proxyImage));
 
         const canvas = await html2canvas(pageDiv, {
           scale: 2,
@@ -341,6 +434,14 @@ export default function AdmissionForm() {
           width: 1024,
           windowWidth: 1024
         });
+
+        // hide temporary images after capture so they don't remain visible
+        if (pageDiv.id === 'page3' && page3Element) {
+          page3Element.querySelectorAll('[data-pdf-temp]').forEach(el => (el as HTMLElement).style.display = 'none');
+        }
+
+        // cleanup proxied object URLs
+        proxiedObjectUrls.forEach(u => setTimeout(() => URL.revokeObjectURL(u), 1000));
 
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
         const aspectRatio = canvas.height / canvas.width;
@@ -388,6 +489,12 @@ export default function AdmissionForm() {
       console.error("Error generating PDF:", error);
       alert("Error generating PDF. Please try again.");
     } finally {
+      // remove any temporary images inserted for PDF capture
+      try {
+        document.querySelectorAll('[data-pdf-temp]').forEach(el => el.remove());
+      } catch (e) {
+        // ignore
+      }
       const container = document.getElementById("download");
       if (container) {
         container.style.width = "";
