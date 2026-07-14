@@ -1,4 +1,4 @@
-import React, { useState } from "react"; // Add useState import
+import React from "react";
 import { TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -115,83 +115,12 @@ const ReviewAndSubmit: React.FC<ReviewAndSubmitProps> = ({
   handleGeneratePdf
 }) => {
 
-  const extractDriveId = (driveUrl: string): string => {
-    if (!driveUrl) return "";
-
-    let id = "";
-    if (driveUrl.includes("/file/d/")) {
-      const match = driveUrl.match(/\/file\/d\/([^\/\?]+)/);
-      if (match && match[1]) id = match[1];
-    } else if (driveUrl.includes("id=")) {
-      const match = driveUrl.match(/id=([^&]+)/);
-      if (match && match[1]) id = match[1];
-    } else {
-      try {
-        const u = new URL(driveUrl);
-        const parts = u.pathname.split('/').filter(Boolean);
-        id = parts[parts.length - 1] || "";
-      } catch (e) {
-        id = "";
-      }
-    }
-
-    return id;
-  };
-
-  const getDriveImageUrl = (driveUrl: string): string => {
-    const id = extractDriveId(driveUrl || "");
-    if (!id) return driveUrl || "";
-    return `/api/image?id=${encodeURIComponent(id)}`;
-  };
-
-  const getDriveThumbnailUrl = (driveUrl: string) => {
-    const id = extractDriveId(driveUrl || "");
-    if (!id) return "";
-    return `/api/image?id=${encodeURIComponent(id)}`;
-  };
-
-  const ImageWithFallback: React.FC<{ driveLink: string; alt: string; style?: React.CSSProperties }> = ({ driveLink, alt, style }) => {
-    const [src, setSrc] = useState<string>(() => getDriveImageUrl(driveLink));
-    const [failed, setFailed] = useState(false);
-
-    if (!driveLink) return <p>Not uploaded</p>;
-
-    return (
-      <div>
-        {!failed ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={alt}
-            crossOrigin="anonymous"
-            style={style}
-            onError={() => {
-              // try thumbnail next
-              const thumb = getDriveThumbnailUrl(driveLink);
-              if (src !== thumb && thumb) {
-                setSrc(thumb);
-              } else {
-                setFailed(true);
-              }
-            }}
-          />
-        ) : (
-          <div className="flex flex-col">
-            <p className="text-xs text-gray-500">Preview unavailable</p>
-            <a href={driveLink} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-1">Open original</a>
-          </div>
-        )}
-      </div>
-    );
-  };
-
   const formatDate = (dateString: string) => {
     if (!dateString) return "";
     try {
       const date = new Date(dateString);
       return date.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    } catch (e) {
-      console.log(e);
+    } catch {
       return dateString;
     }
   };

@@ -29,7 +29,8 @@ export async function GET(req: NextRequest) {
     headers.set('Access-Control-Allow-Origin', '*')
 
     return new Response(buffer, { headers })
-  } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message || 'unknown' }), { status: 500, headers: { 'Content-Type': 'application/json' } })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'unknown'
+    return new Response(JSON.stringify({ error: message }), { status: 500, headers: { 'Content-Type': 'application/json' } })
   }
 }

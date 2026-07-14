@@ -492,7 +492,7 @@ export default function AdmissionForm() {
       // remove any temporary images inserted for PDF capture
       try {
         document.querySelectorAll('[data-pdf-temp]').forEach(el => el.remove());
-      } catch (e) {
+      } catch {
         // ignore
       }
       const container = document.getElementById("download");
@@ -792,7 +792,7 @@ export default function AdmissionForm() {
       )}
       <div className="max-w-5xl mx-auto px-4">
         <Card className="shadow-lg border-0 py-0">
-          <CardHeader className="bg-gradient-to-r py-5 from-blue-600 to-blue-800 text-white rounded-t-lg">
+            <CardHeader className="bg-linear-to-r py-5 from-blue-600 to-blue-800 text-white rounded-t-lg">
             <CardTitle className="text-2xl font-bold text-center">
               B.Tech Management Quota Admission Application Form 2026-27
             </CardTitle>
